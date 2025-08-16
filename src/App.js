@@ -1,24 +1,23 @@
-import logo from './logo.svg';
+import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Etudiants from './components/Etudiants';
+import Matieres from './components/Matieres';
+import Cours from './components/Cours';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <div className="container">
+        <Switch>
+          <Route exact path="/" component={() => <h2>Bienvenue dans la gestion des cours I12B</h2>} />
+          <Route path="/etudiants" component={Etudiants} />
+          <Route path="/matieres" component={Matieres} />
+          <Route path="/cours" component={Cours} />
+        </Switch>
+      </div>
+    </Router>
   );
 }
 
